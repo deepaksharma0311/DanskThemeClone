@@ -5,14 +5,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { 
-  CheckCircle2, 
+  Check,
   Star, 
-  Droplets, 
-  Home as HomeIcon, 
-  ShieldCheck, 
   ArrowRight, 
-  Leaf, 
-  Quote
+  CheckCircle2,
+  Phone
 } from "lucide-react";
 
 // Assets
@@ -26,283 +23,245 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background font-sans">
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* Background Image with Overlay */}
+      {/* Hero Section - Matching Exact Layout */}
+      <section className="relative h-[80vh] min-h-[700px] flex items-center">
+        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <img 
             src={heroImage} 
             alt="Professionel fliserens" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+          {/* Overlay to darken image for text readability */}
+          <div className="absolute inset-0 bg-black/40" />
         </div>
 
-        <div className="container relative z-10 px-4 pt-20">
-          <div className="max-w-2xl text-white space-y-6 animate-in slide-in-from-left-10 duration-700 fade-in">
-            <Badge className="bg-primary text-white border-none px-3 py-1 text-sm font-semibold mb-4">
-              Årets Algebehandler 2021 + 2022 + 2023
-            </Badge>
+        <div className="container relative z-10 px-4 mx-auto">
+          <div className="max-w-3xl">
+            <div className="inline-block bg-primary text-white px-4 py-2 font-bold uppercase tracking-wider text-sm mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+              Årets Algebehandler 2021 + 2022
+            </div>
             
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight tracking-tight">
-              Danmarks <br />
-              <span className="text-primary">gladeste</span> kunder
+            <h1 className="text-5xl md:text-7xl font-display font-black text-white leading-[1.1] mb-6 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+              Danmarks <br/>
+              gladeste kunder
             </h1>
             
-            <p className="text-lg md:text-xl text-slate-200 max-w-xl leading-relaxed">
-              Vi er specialister i rens og imprægnering af fliser, tag og facader. 
-              Grønne løsninger, exceptionel service og garanti for et flot resultat.
+            <p className="text-xl md:text-2xl text-white/90 font-light mb-10 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+              Grønne løsninger, exceptionel service. <br/>
+              <span className="font-bold">Over +1000 gode anmeldelser</span>
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <div className="bg-white p-1 rounded-full flex-1 max-w-md shadow-xl flex">
-                <Input 
-                  placeholder="Indtast dit postnummer" 
-                  className="border-none shadow-none bg-transparent h-12 px-6 text-black placeholder:text-gray-500 focus-visible:ring-0"
-                />
-                <Button size="lg" className="rounded-full px-8 font-bold h-12 text-base">
-                  Beregn pris
-                </Button>
-              </div>
-            </div>
-
-            <div className="pt-8 flex items-center gap-6 text-sm font-medium text-slate-300">
-              <div className="flex items-center gap-2">
-                <div className="flex">
-                  {[1,2,3,4,5].map(i => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                <span className="text-white">+1000 anmeldelser</span>
-              </div>
-              <div className="h-4 w-px bg-white/20" />
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-primary" />
-                <span className="text-white">15 års garanti</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Bar */}
-      <section className="bg-primary py-12 text-white relative z-20 -mt-8 mx-4 md:mx-8 lg:mx-16 rounded-xl shadow-2xl">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
-            {[
-              { label: "Glade kunder", value: "25.000+" },
-              { label: "m² renset i 2024", value: "500.000+" },
-              { label: "Års erfaring", value: "15+" },
-              { label: "Garanti op til", value: "15 år" },
-            ].map((stat) => (
-              <div key={stat.label} className="p-2">
-                <div className="text-3xl md:text-4xl font-display font-bold mb-1">{stat.value}</div>
-                <div className="text-primary-foreground/80 text-sm font-medium uppercase tracking-wider">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-primary font-bold tracking-wide uppercase text-sm mb-3">Vores Expertise</h2>
-            <h3 className="text-4xl font-display font-bold text-slate-900 mb-6">Vi forvandler dine udendørs arealer</h3>
-            <p className="text-slate-600 text-lg">
-              Vi er Danmarks største aktører indenfor feltet. Vi går ikke på kompromis med vores produkter, 
-              og derfor får du et flot vedvarende resultat med garanti.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { 
-                title: "Fliserens", 
-                desc: "Vi fjerner mos, alger og flisepest effektivt og skånsomt.",
-                icon: <HomeIcon className="w-8 h-8 text-primary" />,
-                image: tilesImage
-              },
-              { 
-                title: "Algebehandling", 
-                desc: "Får effektivt vækst af mos og alger til at visne.",
-                icon: <Leaf className="w-8 h-8 text-primary" />,
-                image: algaeImage
-              },
-              { 
-                title: "Tagrens", 
-                desc: "Få et tag der ser ud som nyt igen med vores rens.",
-                icon: <ShieldCheck className="w-8 h-8 text-primary" />,
-                image: workerImage
-              },
-              { 
-                title: "Facaderens", 
-                desc: "Fjern snavs og belægninger fra din facade.",
-                icon: <HomeIcon className="w-8 h-8 text-primary" />,
-                image: heroImage
-              },
-              { 
-                title: "Træterrasse", 
-                desc: "Vi renser træet så det får sit naturlige udtryk tilbage.",
-                icon: <Droplets className="w-8 h-8 text-primary" />,
-                image: tilesImage
-              },
-              { 
-                title: "Erhvervsservice", 
-                desc: "Professionelle løsninger til virksomheder og foreninger.",
-                icon: <CheckCircle2 className="w-8 h-8 text-primary" />,
-                image: workerImage
-              },
-            ].map((service, idx) => (
-              <Card key={idx} className="group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all duration-300">
-                <div className="h-48 overflow-hidden relative">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
-                  <img 
-                    src={service.image} 
-                    alt={service.title} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute bottom-4 left-4 z-20 bg-white p-3 rounded-lg shadow-md">
-                    {service.icon}
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <h4 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">{service.title}</h4>
-                  <p className="text-slate-600 mb-4 line-clamp-2">{service.desc}</p>
-                  <a href="#" className="inline-flex items-center text-primary font-bold text-sm group-hover:translate-x-2 transition-transform">
-                    Læs mere <ArrowRight className="ml-2 w-4 h-4" />
-                  </a>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Guarantee Section */}
-      <section className="py-24 bg-white overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            <div className="lg:w-1/2 relative">
-              <div className="absolute -top-10 -left-10 w-64 h-64 bg-secondary/10 rounded-full blur-3xl" />
-              <div className="relative grid grid-cols-2 gap-4">
-                <img src={workerImage} className="rounded-2xl shadow-lg w-full h-64 object-cover mt-12" alt="Worker" />
-                <img src={heroImage} className="rounded-2xl shadow-lg w-full h-64 object-cover" alt="Cleaning" />
-              </div>
-              {/* Badge Overlay */}
-              <div className="absolute bottom-12 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-xs border-l-4 border-primary">
-                <div className="flex gap-1 mb-2">
-                  {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />)}
-                </div>
-                <p className="font-bold text-slate-900">"Fantastisk resultat! Mine fliser ligner nye igen."</p>
-                <p className="text-sm text-slate-500 mt-2">- Jette Hansen, Vejle</p>
-              </div>
-            </div>
-
-            <div className="lg:w-1/2 space-y-8">
-              <h2 className="text-4xl font-display font-bold text-slate-900">
-                Hvorfor vælge <span className="text-primary">Dansk Fliserens?</span>
-              </h2>
-              <p className="text-slate-600 text-lg leading-relaxed">
-                Vi kombinerer mange års erfaring med markedets bedste udstyr. Vores unikke behandlingsmetoder sikrer, 
-                at dine fliser ikke bare bliver rene, men forbliver rene i mange år frem.
-              </p>
-              
-              <div className="space-y-6">
-                {[
-                  { title: "Miljøvenlige produkter", text: "Vi bruger kun godkendte midler der skåner naturen." },
-                  { title: "15 års garanti", text: "Vi står inde for vores arbejde med markedets bedste garanti." },
-                  { title: "Landsdækkende service", text: "Vi har lokale teams i hele Danmark, klar til at hjælpe dig." },
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="bg-primary/10 p-3 rounded-full h-fit">
-                      <CheckCircle2 className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-lg text-slate-900">{item.title}</h4>
-                      <p className="text-slate-600">{item.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              
-              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white px-8 mt-4">
-                Læs mere om os
+            <div className="flex flex-col sm:flex-row gap-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white text-lg font-bold px-8 py-7 uppercase tracking-wide rounded-sm">
+                Beregn din pris
+              </Button>
+              <Button size="lg" variant="outline" className="bg-white/10 hover:bg-white/20 border-white text-white text-lg font-bold px-8 py-7 uppercase tracking-wide rounded-sm backdrop-blur-sm">
+                Se Vores Services
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Process Steps */}
-      <section className="py-24 bg-slate-900 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-16">Sådan kommer du i gang</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-            {/* Connecting Line */}
-            <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-white/20 -z-0" />
-            
+      {/* Intro / Stats Section - "Hvorfor vælge Dansk Fliserens?" */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
+            <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Din sikkerhed for kvalitet</h2>
+            <h3 className="text-4xl font-display font-black text-slate-900 mb-6">Hvorfor skal du vælge Dansk Fliserens?</h3>
+            <p className="text-slate-600 text-lg">
+              Vi er Danmarks største aktører indenfor fliserens og imprægnering.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { step: "01", title: "Udfyld formular", text: "Beskriv din opgave og få et estimat." },
-              { step: "02", title: "Modtag tilbud", text: "Vi sender et skræddersyet tilbud indenfor 24 timer." },
-              { step: "03", title: "Udførelse", text: "Vi kommer og forvandler dine fliser når det passer dig." },
-            ].map((item) => (
-              <div key={item.step} className="relative z-10 flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full bg-slate-800 border-4 border-primary flex items-center justify-center text-3xl font-bold mb-6 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
-                  {item.step}
-                </div>
-                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                <p className="text-slate-400 max-w-xs mx-auto">{item.text}</p>
+              { number: "0", title: "proaktive ansatte", desc: "Vi er en fleksibel, passioneret og konkurrencedygtig organisation i vækst. Hos os er dine fliser, facader eller tage i de bedste hænder." },
+              { number: "0", title: "m2 fliserens i 2025", desc: "Vi er Danmarks største aktører indenfor feltet. Vi går ikke på kompromis med vores produkter, og derfor får du et flot vedvarende resultat med garanti." },
+              { number: "0", title: "tage i 2025", desc: "Vi går ind for miljøet, og derfor er vi nogen af de første på markedet, der tilbyder miljørigtig tagbehandlinger til vores kunder." },
+            ].map((stat, i) => (
+              <div key={i} className="bg-slate-50 p-10 border-b-4 border-primary text-center group hover:-translate-y-2 transition-transform duration-300">
+                 {/* Use a placeholder number effect or just the 0 as in the original text */}
+                <div className="text-5xl font-black text-primary mb-4 font-display group-hover:scale-110 transition-transform">{stat.number}</div>
+                <h4 className="text-xl font-bold uppercase mb-4 text-slate-900">{stat.title}</h4>
+                <p className="text-slate-600 leading-relaxed">{stat.desc}</p>
               </div>
             ))}
-          </div>
-          
-          <div className="mt-16">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-bold text-lg px-10 py-6 rounded-full shadow-lg shadow-accent/20 animate-pulse">
-              Bestil et uforpligtende tilbud nu
-            </Button>
           </div>
         </div>
       </section>
-      
-      {/* Testimonial/Trustpilot */}
-      <section className="py-20 bg-secondary/5">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="bg-[#00b67a] p-2 px-3 rounded text-white font-bold flex items-center gap-1">
-              <Star className="fill-white w-5 h-5" /> Trustpilot
+
+      {/* Services Grid - "Vi er enormt dygtige til:" */}
+      <section className="py-24 bg-[#f8f9fa]">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div className="max-w-2xl">
+              <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-3">Services hos Dansk Fliserens</h2>
+              <h3 className="text-4xl font-display font-black text-slate-900 mb-4">Vi er enormt dygtige til:</h3>
+              <p className="text-slate-600 text-lg">Vi er Danmarks største aktører indenfor fliserens og algebehandlinger – som har de gladeste kunder.</p>
             </div>
-            <span className="font-bold text-slate-900 text-xl">4.8 / 5</span>
+            <Button variant="link" className="text-primary font-bold uppercase tracking-widest hidden md:block">
+              Se alle services <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
-          
-          <h2 className="text-3xl font-display font-bold mb-12">Hvad siger vores kunder?</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { name: "Michael Jensen", text: "Super professionelt arbejde. Mine fliser har aldrig set så flotte ud. Kan varmt anbefales!", city: "Odense" },
-              { name: "Sarah Nielsen", text: "Vi fik renset taget og det pyntede gevaldigt på huset. Flinke medarbejdere og god pris.", city: "København" },
-              { name: "Lars Pedersen", text: "Hurtig respons og flot resultat. Dejligt med et firma der holder hvad de lover.", city: "Aarhus" },
-            ].map((review, i) => (
-              <div key={i} className="bg-white p-8 rounded-xl shadow-sm border border-slate-100 text-left">
-                <div className="flex gap-1 mb-4">
-                  {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 text-[#00b67a] fill-[#00b67a]" />)}
+              { title: "Fliser", desc: "Fliserens og afrensning af belægninger. Vi fjerner mos, alger og flisepest.", img: tilesImage },
+              { title: "Algebehandling", desc: "Får effektivt vækst af mos og alger til at visne – og holder dit hjem flot længere.", img: algaeImage },
+              { title: "Træterrasse", desc: "Vi fjerner alger, snavs og belægninger, så træet får sit naturlige udtryk tilbage.", img: heroImage }, // Using hero as placeholder for wood
+              { title: "Tag", desc: "Tagrens og algebehandling, der fjerner mos og alger og giver taget et flot, rent udtryk.", img: workerImage },
+              { title: "Tagrende", desc: "Vi fjerner blade, snavs og skidt. Vi sikrer fri afløb og forhindrer fugt- og vandskader.", img: heroImage },
+              { title: "Facader", desc: "Vi fjerner snavs, mos og belægninger, så facaden fremstår pæn og velholdt.", img: tilesImage },
+              { title: "Ukrudt", desc: "Miljøvenlig bekæmpelse af ukrudt, som fjerner ukrudt og holder det væk.", img: algaeImage },
+              { title: "Tagmaling", desc: "Vi renser og maler dit tag, så det fremstår som nyt og holder i mange flere år.", img: workerImage },
+            ].map((service, idx) => (
+              <div key={idx} className="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300">
+                <div className="h-48 overflow-hidden relative">
+                  <img 
+                    src={service.img} 
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
                 </div>
-                <p className="text-slate-600 italic mb-6">"{review.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center font-bold text-slate-500">
-                    {review.name[0]}
-                  </div>
-                  <div>
-                    <p className="font-bold text-sm text-slate-900">{review.name}</p>
-                    <p className="text-xs text-slate-500">{review.city}</p>
-                  </div>
+                <div className="p-6">
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">{service.title}</h4>
+                  <p className="text-slate-600 text-sm mb-4">{service.desc}</p>
+                  <span className="text-primary font-bold text-xs uppercase tracking-wider flex items-center group-hover:translate-x-2 transition-transform">
+                    Læs mere <ArrowRight className="ml-2 h-3 w-3" />
+                  </span>
                 </div>
               </div>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Detail Section 1: Fliserens */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-6">
+              <span className="text-primary font-bold uppercase tracking-widest text-sm">Bedst anmeldte til fliserens i Danmark</span>
+              <h2 className="text-4xl font-display font-black text-slate-900">Fliserens og imprægnering</h2>
+              <div className="prose text-slate-600 leading-relaxed">
+                <p>
+                  Hos Dansk Fliserens ApS tilbyder vi rens og imprægnering af fliser. En fliserens kan gøre underværker for din terrasse, indkørsel m.m. Udover at fjerne alger, mos og flisepest, forlænger det også flisernes levetid.
+                </p>
+                <p className="mt-4">
+                  Med en efterfølgende imprægnering opnår du den bedste beskyttelse. Imprægneringen fungerer som en hinde, der gør fliserne lettere at vedligeholde. Det begrænser algevækst og mos, og i vintermånederne mindsker det risikoen for frostsprængninger.
+                </p>
+              </div>
+              <div className="flex gap-4 pt-4">
+                <Button className="bg-primary text-white font-bold uppercase tracking-wide rounded-none px-8 py-6">
+                  Læs Mere
+                </Button>
+                <Button variant="outline" className="border-slate-300 text-slate-900 font-bold uppercase tracking-wide rounded-none px-8 py-6 hover:bg-slate-50">
+                  Kontakt Os
+                </Button>
+              </div>
+            </div>
+            <div className="relative">
+               <div className="grid grid-cols-2 gap-4">
+                  <img src={heroImage} className="w-full h-64 object-cover rounded-sm shadow-lg" alt="Before" />
+                  <img src={tilesImage} className="w-full h-64 object-cover rounded-sm shadow-lg translate-y-8" alt="After" />
+               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Detail Section 2: Tagrens (Inverted) */}
+      <section className="py-20 bg-[#f8f9fa]">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="relative order-2 lg:order-1">
+               <div className="grid grid-cols-2 gap-4">
+                  <img src={workerImage} className="w-full h-64 object-cover rounded-sm shadow-lg translate-y-8" alt="Roof cleaning" />
+                  <img src={heroImage} className="w-full h-64 object-cover rounded-sm shadow-lg" alt="Roof result" />
+               </div>
+            </div>
+            <div className="space-y-6 order-1 lg:order-2">
+              <span className="text-primary font-bold uppercase tracking-widest text-sm">Vinder af årets algebehandler 2021 + 2022</span>
+              <h2 className="text-4xl font-display font-black text-slate-900">Tagrens og algebehandling af tag</h2>
+              <div className="prose text-slate-600 leading-relaxed">
+                <p>
+                  Vi tilbyder tagrens i to løsninger. Den mest effektive er mekanisk tagrens. Her renses taget grundigt med professionelt udstyr, så det bliver fri for mos og alger, hvorefter det desinficeres.
+                </p>
+                <p className="mt-4">
+                  Vi tilbyder også algebehandling af tag – en mere prisvenlig løsning. Her sprøjtes taget med algemiddel fra jorden, hvorefter vind og vejr gradvist fjerner mos og alger.
+                </p>
+              </div>
+              <div className="flex gap-4 pt-4">
+                <Button className="bg-primary text-white font-bold uppercase tracking-wide rounded-none px-8 py-6">
+                  Læs Mere
+                </Button>
+                <Button variant="outline" className="border-slate-300 text-slate-900 font-bold uppercase tracking-wide rounded-none px-8 py-6 hover:bg-slate-50">
+                  Kontakt Os
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process Steps - "Hvordan kommer vi i gang?" */}
+      <section className="py-24 bg-primary text-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+             <span className="opacity-80 font-bold uppercase tracking-widest text-sm">Se trin-for-trin-processen</span>
+             <h2 className="text-4xl font-display font-black mt-2">Hvordan kommer vi i gang?</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { num: "1", title: "Udfyld formular", desc: "Udfyld kontaktformularen med så mange oplysninger som muligt." },
+              { num: "2", title: "Modtag tilbud", desc: "Vi kontakter dig og giver et uforpligtende tilbud indenfor 24 timer i hverdagen." },
+              { num: "3", title: "Udførelse", desc: "Er du tilfreds med tilbuddet, kommer vi forbi og renser arealet, når det passer dig" },
+            ].map((step, i) => (
+              <div key={i} className="text-center relative group">
+                <div className="w-20 h-20 mx-auto bg-white text-primary rounded-full flex items-center justify-center text-3xl font-black mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  {step.num}
+                </div>
+                <h3 className="text-2xl font-bold mb-4">{step.title}</h3>
+                <p className="text-white/80 max-w-xs mx-auto leading-relaxed">{step.desc}</p>
+                
+                {/* Arrow for decoration (hidden on mobile/last item) */}
+                {i < 2 && (
+                   <div className="hidden md:block absolute top-10 left-[60%] w-[80%] h-[2px] bg-white/20" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA Section */}
+      <section className="py-20 bg-white">
+         <div className="container mx-auto px-4 text-center">
+            <h2 className="text-3xl font-display font-black text-slate-900 mb-12">Vi har hjulpet en lang række glade og tilfredse kunder</h2>
+            
+            {/* Placeholders for Logos */}
+            <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale mb-16">
+                {[1,2,3,4,5,6].map(i => (
+                    <div key={i} className="h-12 w-32 bg-slate-200 rounded animate-pulse"></div>
+                ))}
+            </div>
+
+            <div className="bg-slate-50 max-w-4xl mx-auto p-10 rounded-xl border border-slate-100 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+               <div className="text-left">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-2">Klar til et flot resultat?</h3>
+                  <p className="text-slate-600">Kontakt os i dag for et uforpligtende tilbud på din opgave.</p>
+               </div>
+               <div className="flex flex-col sm:flex-row gap-4">
+                  <Button className="bg-primary text-white font-bold uppercase px-8 py-6 text-lg">
+                     <Phone className="mr-2 h-5 w-5" /> 50 51 51 57
+                  </Button>
+               </div>
+            </div>
+         </div>
       </section>
 
       <Footer />
